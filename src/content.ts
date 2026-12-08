@@ -205,7 +205,7 @@ export const workRows: WorkRow[] = [
       },
       {
         title: 'MusicMetro',
-        meta: 'Spotify web app',
+        meta: 'UI/UX case study',
         year: '2026',
         description: 'Your Spotify listening, drawn live as a metro map. Built on MetroKit.py.',
         href: 'https://metro.steadman.sh',
