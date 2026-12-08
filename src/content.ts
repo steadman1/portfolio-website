@@ -234,7 +234,7 @@ export const workRows: WorkRow[] = [
         description: 'An action packed 2-4 player card game.',
         href: 'https://golf.steadman.sh',
         image: '/media/icons/golf_icon.png',
-        preview: '/media/projects/golf.png',
+        preview: '/media/projects/golf.jpg',
       },
       {
         title: 'SpenceKit.swift',
