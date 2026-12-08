@@ -232,7 +232,7 @@ export const workRows: WorkRow[] = [
         meta: 'UI/UX case study',
         year: '2026',
         description: 'An action packed 2-4 player card game.',
-        href: 'https://golf.spencersteadman.com',
+        href: 'https://golf.steadman.sh',
         image: '/media/icons/golf_icon.png',
         preview: '/media/projects/golf.png',
       },
