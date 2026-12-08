@@ -297,7 +297,7 @@ export const workRows: WorkRow[] = [
       // },
       {
         title: 'Painter*s Tape Portfolio',
-        meta: 'React.js, three.js website',
+        meta: 'three.js, React.js',
         year: '2025',
         href: 'https://mypainterstape.com',
         description: 'A portfolio website for my software & designs studio that I founded with my brother, Wil.',
