@@ -32,7 +32,7 @@ export function renderWork(root: HTMLElement) {
       'section',
       { class: 'work-group', 'aria-label': row.label, 'data-reveal': true },
       h('h3', { class: 'work-group-label label' }, row.label),
-      h('ul', { class: 'work-list' }, ...row.items.map((item) => itemElement(item, items.push(item) - 1))),
+      h('ul', { class: 'work-list' }, ...row.items.map((item) => itemElement(item, items.push(item) - 1, row.icons))),
     ),
   );
   const wrap = h(
@@ -119,7 +119,7 @@ class Preview {
   private frame = h('div', { class: 'work-preview-frame' });
   private caption = h('p', { class: 'work-preview-text' });
   private link = h('a', { class: 'work-preview-link' }, 'Open ↗');
-  // Touch screens: Close on the left, Open (for items with a link) on the right.
+  // Touch screens: Close on the left, the linked site (for items with a link) on the right.
   // Any tap outside the Open link closes the card (see renderWork).
   private actions = h('div', { class: 'work-preview-actions' }, h('button', { class: 'work-preview-close', type: 'button' }, 'Close'), this.link);
   private media = new Map<WorkItem, HTMLImageElement | HTMLVideoElement>();
@@ -212,6 +212,7 @@ class Preview {
       this.link.href = href;
       this.link.target = isExternal(href) ? '_blank' : '';
       this.link.rel = isExternal(href) ? 'noopener' : '';
+      this.link.textContent = `${siteName(href)} ↗`;
     }
     if (wasVisible) {
       // The new text swipes up into place.
@@ -247,9 +248,20 @@ class Preview {
   }
 }
 
-function itemElement(item: WorkItem, index: number) {
+function itemElement(item: WorkItem, index: number, icons = false) {
+  const title = text(item.title, 'work-title');
+  const image = item.image && !isTodo(item.image) ? item.image : null;
   const content = [
-    text(item.title, 'work-title'),
+    icons
+      ? h(
+          'span',
+          { class: 'work-name' },
+          image
+            ? h('img', { class: 'work-icon', src: image, alt: '', loading: 'lazy', decoding: 'async' })
+            : h('span', { class: 'work-icon is-empty', 'aria-hidden': 'true' }),
+          title,
+        )
+      : title,
     h('span', { class: 'work-meta' }, text(item.meta), item.year ? text(item.year, 'work-year') : null),
   ];
   const href = item.href && !isTodo(item.href) ? item.href : null;
@@ -257,4 +269,13 @@ function itemElement(item: WorkItem, index: number) {
     ? h('a', { class: 'work-item', 'data-index': index, href, target: isExternal(href) ? '_blank' : null, rel: isExternal(href) ? 'noopener' : null }, ...content)
     : h('button', { class: 'work-item', 'data-index': index, type: 'button' }, ...content);
   return h('li', {}, el);
+}
+
+/** The site a link goes to, for its button: "github.com", "metro.steadman.sh". */
+function siteName(href: string): string {
+  try {
+    return new URL(href, location.href).hostname.replace(/^www\./, '');
+  } catch {
+    return 'Open';
+  }
 }

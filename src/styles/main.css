@@ -604,6 +604,28 @@ html.is-3d-failed .load-status {
   color: rgba(255, 255, 255, 0.65);
 }
 
+.work-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* A project's icon, left of its title (lists with `icons` in content.ts). */
+.work-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  object-fit: cover;
+  outline: 1px solid var(--line); /* keeps white icons from melting into the page */
+  outline-offset: -1px;
+}
+
+.work-icon.is-empty {
+  background: var(--line);
+}
+
 .work-year {
   min-width: 3.2em;
   text-align: right;
@@ -620,6 +642,16 @@ html.is-3d-failed .load-status {
 
   .work-title {
     min-width: 0;
+  }
+
+  .work-name {
+    gap: 10px;
+  }
+
+  .work-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
   }
 
   .work-meta {
@@ -745,6 +777,7 @@ html.is-3d-failed .load-status {
 .work-preview-actions {
   display: flex;
   justify-content: space-between;
+  gap: 16px;
   margin: 6px 4px 2px;
 }
 
@@ -763,6 +796,10 @@ html.is-3d-failed .load-status {
 
 .work-preview.has-link .work-preview-link {
   display: inline-block;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 /* New description text swipes up into place. */

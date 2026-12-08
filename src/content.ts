@@ -142,7 +142,12 @@ export const links: Link[] = [
 // Work: the lists under the intro (jobs, then projects)
 // ---------------------------------------------------------------------------
 
-export type WorkRow = { label: string; items: WorkItem[] };
+export type WorkRow = {
+  label: string;
+  items: WorkItem[];
+  /** Show each item's square `image` as a small icon left of its title. */
+  icons?: boolean;
+};
 
 /** One list per entry, top to bottom. Add, remove or reorder them freely. */
 export const workRows: WorkRow[] = [
@@ -193,6 +198,7 @@ export const workRows: WorkRow[] = [
   },
   {
     label: 'Software',
+    icons: true,
     items: [
       {
         title: 'Your Cashback',
@@ -218,7 +224,7 @@ export const workRows: WorkRow[] = [
         year: '2026',
         description: 'Generates metro-themed maps with k-means clustering and minimum spanning trees.',
         href: 'https://github.com/steadman1/MetroKit.py',
-        image: '/media/projects/metrokit.svg',
+        image: '/media/icons/metrokit.png',
         preview: '/media/projects/metrokit.svg',
       },
       {
