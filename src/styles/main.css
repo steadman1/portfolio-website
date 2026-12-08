@@ -764,12 +764,14 @@ html.is-3d-failed .load-status {
   pointer-events: auto;
 }
 
-/* Fills the card's width; media too tall even for a 200px-wide card loses
-   a little off the bottom instead of getting black bars at the sides. */
+/* Fills the card's width, or for media too tall even for a 200px-wide card,
+   its full height (45svh), centred: always shown whole, never cropped. The
+   card is black, so the space at its sides reads as padding. */
 .work-preview.is-centered .work-preview-media {
+  width: auto;
+  max-width: 100%;
   max-height: 45svh;
-  object-fit: cover;
-  object-position: top;
+  margin-inline: auto;
 }
 
 /* Close (left) and Open (right, for items with a link) under the

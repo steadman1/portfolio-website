@@ -222,7 +222,7 @@ export const workRows: WorkRow[] = [
         title: 'MetroKit.py',
         meta: 'Python library',
         year: '2026',
-        description: "Generate beautiful, metro-themed graphs SVGs using K-mean clustering and Prim's minimum spanning trees.",
+        description: "Generate beautiful, metro-themed graph SVGs using K-mean clustering and Prim's minimum spanning trees.",
         href: 'https://github.com/steadman1/MetroKit.py',
         image: '/media/icons/metrokit.png',
         preview: '/media/projects/metrokit.svg',
