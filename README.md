@@ -40,6 +40,13 @@ in `src/assets/` and are never shipped.
 2. Run `sh scripts/optimize-media.sh` (macOS; uses the built-in `sips` and `ffmpeg`).
 3. Use it in `content.ts` as `"/media/projects/<folder>/<name>.jpg"`.
 
+The script writes JPEGs as progressive (they load blurry to sharp; needs
+`jpegtran` from `brew install jpeg-turbo`) and ends by recording every file's
+width and height in `src/media-sizes.json`, which the work rows' hover cards
+use to open at their final size before the image has loaded. If you drop a
+file into `public/media/` by hand, run `sh scripts/record-media-sizes.sh`
+afterwards (hover images: prefer progressive JPEGs over PNGs).
+
 ### The 3D tour
 
 Each entry in `stops` is one stop on the tour, in order. The comments on the

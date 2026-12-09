@@ -180,7 +180,7 @@ export const workRows: WorkRow[] = [
         title: 'Software Engineer Intern, Marriott International',
         meta: 'Summer 2025',
         description: 'Worked with the iOS Bonvoy team, shipped features & screens for the Bonvoy Wallet.',
-        image: '/media/logos/marriott.png',
+        image: '/media/logos/marriott.jpg',
       },
       // {
       //   title: 'Software Engineer, NOVA of Virginia Aquatics',
@@ -207,7 +207,7 @@ export const workRows: WorkRow[] = [
         description: 'A cashback maximizer for your credit cards.',
         href: 'https://apps.apple.com/us/app/your-cashback-maximize-rewards/id6740216340',
         image: '/media/icons/your_cashback.png',
-        preview: '/media/projects/your_cashback.png',
+        preview: '/media/projects/your_cashback.jpg',
       },
       {
         title: 'MusicMetro',
@@ -243,7 +243,7 @@ export const workRows: WorkRow[] = [
         description: 'A SwiftUI rapid prototyping UI kit.',
         href: 'https://github.com/steadman1/SpenceKit.swift',
         image: '/media/icons/SpenceKit_pfp.png',
-        preview: '/media/projects/spencekit.png',
+        preview: '/media/projects/spencekit.jpg',
       },
       // {
       //   title: 'Polylogue',
@@ -276,7 +276,7 @@ export const workRows: WorkRow[] = [
         href: 'https://www.figma.com/design/nqILjOSS04aS4LcDuiDdFr/Champ?node-id=0-1&t=CqfV5DNlXR4SmaxM-1',
         description: 'A neumorphic strength training mobile app design.',
         image: 'media/icons/champ.png',
-        preview: 'media/projects/champ.png'
+        preview: 'media/projects/champ.jpg'
       },
       {
         title: 'Watch AI',
@@ -284,7 +284,7 @@ export const workRows: WorkRow[] = [
         year: '2022 - 2025',
         description: 'Now deprecated AI chat app for the Apple Watch.',
         href: 'https://github.com/steadman1/readme-portfolio#-watch-ai-ai-on-your-wrist',
-        preview: '/media/projects/wristgpt.png',
+        preview: '/media/projects/wristgpt.jpg',
         image: '/media/icons/wristgpt.png',
       },
       // {

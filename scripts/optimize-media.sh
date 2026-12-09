@@ -21,6 +21,14 @@ IMAGE_QUALITY=70
 out_dir="public/media"
 mkdir -p "$out_dir"
 
+# Rewrites a JPEG as progressive (it draws blurry first, then sharpens as it
+# loads), losslessly. Needs `jpegtran` (brew install jpeg-turbo); without it
+# JPEGs stay as sips writes them.
+progressive() {
+  command -v jpegtran >/dev/null || return 0
+  jpegtran -copy icc -optimize -progressive -outfile "$1.tmp" "$1" && mv "$1.tmp" "$1"
+}
+
 # --- photos ---------------------------------------------------------------
 find src/assets/projects src/assets/profile -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.heic' \) | while read -r src; do
   rel="${src#src/assets/}"
@@ -34,6 +42,7 @@ find src/assets/projects src/assets/profile -type f \( -iname '*.jpg' -o -iname 
   if [ "$width" -gt "$IMAGE_SIZE" ] || [ "$height" -gt "$IMAGE_SIZE" ]; then resize="-Z $IMAGE_SIZE"; fi
   # shellcheck disable=SC2086
   sips -s format jpeg -s formatOptions "$IMAGE_QUALITY" $resize "$src" --out "$dst" >/dev/null
+  progressive "$dst"
   echo "image  $dst"
 done
 
@@ -67,7 +76,7 @@ shrink() {
     if [ "$width" -le "$max" ] && [ "$height" -le "$max" ]; then continue; fi
     case "$f" in
       *.png|*.PNG) sips -Z "$max" "$f" >/dev/null ;;
-      *) sips -s formatOptions 80 -Z "$max" "$f" >/dev/null ;;
+      *) sips -s formatOptions 80 -Z "$max" "$f" >/dev/null; progressive "$f" ;;
     esac
     echo "shrunk $f"
   done
@@ -76,3 +85,8 @@ shrink "$out_dir/icons" 512
 shrink "$out_dir/logos" 512
 shrink "$out_dir/projects" 1200
 shrink "$out_dir/profile" 1200
+
+# --- sizes ------------------------------------------------------------------
+# The width and height of everything above, so the site can size it before
+# it loads (src/media-sizes.json).
+sh scripts/record-media-sizes.sh

@@ -766,10 +766,11 @@ html.is-3d-failed .load-status {
 
 /* Fills the card's width, or for media too tall even for a 200px-wide card,
    its full height (45svh), centred: always shown whole, never cropped. The
-   card is black, so the space at its sides reads as padding. */
+   card is black, so the space at its sides reads as padding. The width comes
+   from its shape (--aspect, from its recorded size until it loads), so it
+   holds its place while it loads. */
 .work-preview.is-centered .work-preview-media {
-  width: auto;
-  max-width: 100%;
+  width: min(100%, 45svh * var(--aspect, 1));
   max-height: 45svh;
   margin-inline: auto;
 }

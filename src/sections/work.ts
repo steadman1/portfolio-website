@@ -1,6 +1,7 @@
 import { workRows, type WorkItem } from '../content';
 import { h, isExternal, isTodo, text } from '../lib/dom';
 import { finePointer, motion } from '../lib/loop';
+import mediaSizes from '../media-sizes.json';
 
 /**
  * The lists under the intro (Experience, then Software; see workRows in
@@ -174,7 +175,10 @@ class Preview {
    *  and portrait media keep the normal width. */
   private fit() {
     const media = this.current;
-    const [w, h] = !media ? [0, 0] : media instanceof HTMLVideoElement ? [media.videoWidth, media.videoHeight] : [media.naturalWidth, media.naturalHeight];
+    const loaded = !media ? [0, 0] : media instanceof HTMLVideoElement ? [media.videoWidth, media.videoHeight] : [media.naturalWidth, media.naturalHeight];
+    // Until it has loaded, the size recorded for it (scripts/record-media-sizes.sh),
+    // so the card opens at its final size instead of jumping when it arrives.
+    const [w, h] = loaded[0] && loaded[1] ? loaded : (media && sizes.get(media)) || [0, 0];
     const widen = w && h && w > h ? Math.min(w / h, MAX_WIDEN) : 1;
     this.el.style.setProperty('--widen', String(widen));
     // Touch screens narrow the card to fit tall media (see main.css).
@@ -233,12 +237,16 @@ class Preview {
       // A large preview image shows bigger than the square icons.
       const large = !video && image === item.preview;
       const className = `work-preview-media${large ? ' is-large' : ''}`;
+      const size = recordedSize(video ?? image!);
+      // Its recorded size holds its place (and shape) while it loads.
+      const box = size ? { width: size[0], height: size[1], style: { aspectRatio: `${size[0]} / ${size[1]}` } } : {};
       if (video) {
-        el = h('video', { class: className, src: video, poster: image, loop: true, playsinline: true, preload: 'auto' });
+        el = h('video', { class: className, src: video, poster: image, loop: true, playsinline: true, preload: 'auto', ...box });
         el.muted = true;
       } else {
-        el = h('img', { class: className, src: image, alt: '' });
+        el = h('img', { class: className, src: image, alt: '', decoding: 'async', ...box });
       }
+      if (size) sizes.set(el, size);
       // Re-size and re-place once its shape is known.
       el.addEventListener(video ? 'loadedmetadata' : 'load', () => el === this.current && this.fit());
       this.media.set(item, el);
@@ -269,6 +277,17 @@ function itemElement(item: WorkItem, index: number, icons = false) {
     ? h('a', { class: 'work-item', 'data-index': index, href, target: isExternal(href) ? '_blank' : null, rel: isExternal(href) ? 'noopener' : null }, ...content)
     : h('button', { class: 'work-item', 'data-index': index, type: 'button' }, ...content);
   return h('li', {}, el);
+}
+
+/** Media elements' recorded sizes, for sizing the card before they load. */
+const sizes = new WeakMap<Element, [number, number]>();
+
+/** The [width, height] recorded for a file under public/ (see
+ *  scripts/record-media-sizes.sh), if there is one. */
+function recordedSize(src: string): [number, number] | undefined {
+  const path = '/' + src.split(/[?#]/)[0].replace(/^\.?\//, '');
+  const size = (mediaSizes as Record<string, number[]>)[path];
+  return size && size.length === 2 ? [size[0], size[1]] : undefined;
 }
 
 /** The site a link goes to, for its button: "github.com", "metro.steadman.sh". */
